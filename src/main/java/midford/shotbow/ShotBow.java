@@ -11,15 +11,15 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import midford.shotbow.item.ModItems;
 import turniplabs.halplibe.HalpLibe;
+import turniplabs.halplibe.event.defs.CommonEvents;
 import turniplabs.halplibe.helper.RecipeBuilder;
 import turniplabs.halplibe.util.ConfigHandler;
-import turniplabs.halplibe.util.GameStartEntrypoint;
-import turniplabs.halplibe.util.RecipeEntrypoint;
+import turniplabs.halplibe.util.dependency.Key;
 
 import java.util.Properties;
 
 
-public class ShotBow implements ModInitializer, GameStartEntrypoint, RecipeEntrypoint {
+public class ShotBow implements ModInitializer {
     public static final String MOD_ID = HalpLibe.registerMod("shotbow",true);
     public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 	public static int blockId;
@@ -38,22 +38,24 @@ public class ShotBow implements ModInitializer, GameStartEntrypoint, RecipeEntry
     @Override
     public void onInitialize() {
         LOGGER.info("ShotBow initialized.");
-		ModItems.init();
+		CommonEvents.AFTER_ITEM_INIT.listen(Key.of(MOD_ID),ModItems::init);
+		CommonEvents.RECIPES_NAMESPACE_INIT.listen(Key.of(MOD_ID),this::initNamespaces);
+		CommonEvents.RECIPES_READY.listen(Key.of(MOD_ID),this::onRecipesReady);
 		ModEntities.init();
 
     }
 
-	@Override
+
 	public void beforeGameStart() {
 
 	}
 
-	@Override
+
 	public void afterGameStart() {
 
 	}
 
-	@Override
+
 	public void onRecipesReady() {
 		RecipeBuilder.Shaped(MOD_ID, "SDS", "SBS", "NCN")
 			.addInput('S', Blocks.BLOCK_STEEL)
@@ -71,7 +73,7 @@ public class ShotBow implements ModInitializer, GameStartEntrypoint, RecipeEntry
 			.create("steelarrow", new ItemStack(ModItems.SteelArrow, 1));
 	}
 
-	@Override
+
 	public void initNamespaces() {
 		RecipeBuilder.initNameSpace("shotbow");
 	}

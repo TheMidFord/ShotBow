@@ -25,17 +25,8 @@
 			"midford.shotbow.ShotBow"
     ],
 
-		"beforeGameStart": [
-			"midford.shotbow.ShotBow"
-		],
-		"afterGameStart": [
-			"midford.shotbow.ShotBow"
-		],
-		"recipesReady": [
-			"midford.shotbow.ShotBow"
-		],
-		"initModels": [
-			"midford.shotbow.ShotBowModels"
+		"client": [
+			"midford.shotbow.ShotBowClient"
 		]
 	},
   "mixins": [
